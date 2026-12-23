@@ -1,0 +1,48 @@
+# DNS Cache Poisoning via Predictable Resolver Randomness
+
+## Overview
+This project explores DNS cache poisoning in a controlled academic lab environment. It demonstrates how weaknesses in the predictability of a DNS resolver's pseudo-random number generator can undermine the security of DNS response validation.
+
+The project consists of two C programs:
+- **Attacker Server:** Acts as an authoritative DNS server for a designated lab domain and provides DNS responses used during the exercise.
+- **Attacker Client:** Communicates with the DNS resolver, analyzes DNS response data, and implements the attack logic studied in the course.
+
+## Technical Concepts
+- DNS protocol and DNS message structure
+- DNS caching and authoritative name servers
+- DNS cache poisoning
+- Pseudo-random number generators (PRNGs)
+- Xoshiro128** state analysis
+- Chinese Remainder Theorem (CRT)
+- UDP and raw socket programming
+- IP, UDP, and DNS headers
+- Internet checksum calculation
+
+## Implementation Overview
+The attacker server responds to DNS queries for designated lab domains. The attacker client analyzes the ordering of DNS records returned during controlled warmup queries.
+
+The exercise examines how information revealed by record ordering can be used to study the resolver's pseudo-random behavior. The implementation includes mathematical state-recovery techniques and low-level packet construction to demonstrate the security implications of predictable resolver randomness.
+
+## Project Structure
+- `attacker_client.c` — DNS query handling, response analysis, PRNG state analysis, and packet construction.
+- `attacker_server.c` — Minimal authoritative DNS server used in the lab.
+- `README.txt` — Project documentation.
+
+## Technologies
+- C
+- Linux sockets
+- UDP / DNS
+- Raw socket programming
+- Bitwise operations and modular arithmetic
+
+## Learning Objectives
+- Understand the DNS resolution process and caching behavior.
+- Explore the security role of unpredictable values in DNS transactions.
+- Study PRNG state and output analysis.
+- Apply modular arithmetic and the Chinese Remainder Theorem.
+- Gain practical experience with network protocols and packet construction.
+
+## Environment and Disclaimer
+This project was developed as part of an academic cybersecurity exercise and is intended for controlled, authorized lab environments only.
+
+Lab-specific IP addresses, identifiers, and configuration values are intentionally excluded from this documentation. The project is presented for educational purposes and should not be used against systems or networks without explicit authorization.
