@@ -1,0 +1,43 @@
+# HTTP Request Smuggling – Desynchronization & Web Cache Poisoning
+
+## Overview
+This project explores HTTP request smuggling in a controlled academic lab environment, focusing on how inconsistent HTTP message parsing between intermediary components can lead to request desynchronization and cache-related security issues.
+
+The exercise uses a C client and raw TCP socket communication to study how an intermediary proxy and an upstream web server may interpret the boundaries of HTTP requests differently.
+
+## Technical Concepts
+- HTTP/1.1 message framing
+- Content-Length and Transfer-Encoding
+- Request desynchronization
+- HTTP request smuggling
+- Reverse proxies and upstream web servers
+- Web cache behavior and cache poisoning
+- TCP socket programming
+
+## Implementation Overview
+The C client establishes a TCP connection to the lab proxy and constructs HTTP requests for the exercise. The scenario demonstrates the security implications of ambiguous message framing when multiple HTTP components process the same connection.
+
+A follow-up request is used in the lab to examine the resulting cache behavior. The project highlights why consistent HTTP parsing and strict request validation are essential across proxy and origin-server boundaries.
+
+## Project Structure
+- `ex3_smuggling.c` — C client that constructs and sends HTTP requests over a TCP connection.
+- `README.txt` — Project documentation.
+
+## Technologies
+- C programming
+- Linux TCP sockets
+- HTTP/1.1
+- Proxy and cache architecture
+- Network protocol analysis
+
+## Learning Objectives
+- Understand HTTP request framing and persistent connections.
+- Explain how Content-Length and Transfer-Encoding can create parsing inconsistencies.
+- Recognize request desynchronization risks in multi-component web architectures.
+- Understand how request smuggling can affect shared caches.
+- Identify defensive measures, including consistent HTTP parsing, rejecting ambiguous requests, and keeping proxy and origin-server configurations aligned.
+
+## Security Notes
+This project was developed for an authorized academic lab. Lab-specific IP addresses, hostnames, paths, and request payloads are intentionally omitted from this documentation.
+
+The project is presented for educational purposes only. Do not test request-smuggling techniques against systems or services without explicit authorization.
